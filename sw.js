@@ -1,4 +1,4 @@
-const C='calotrack-v15';
+const C='calotrack-v16';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg','./dudu.png','./icon-180.png','./icon-192.png','./icon-512.png'];
 // installation : on télécharge des copies fraîches (sans passer par le cache du navigateur)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting();});

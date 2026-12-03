@@ -129,6 +129,11 @@ h1{font-size:26px;letter-spacing:-.5px;margin-bottom:4px}
 .twrap{overflow:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--s1);margin-top:14px;max-height:calc(100dvh - var(--hh,150px) - 24px);scroll-margin-top:calc(var(--hh,150px) + 10px)}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:1560px;font-size:14px}
 th,td{border-bottom:1px solid var(--bd);padding:0;text-align:center;white-space:nowrap}
+#fBody td{border-bottom:2px solid #3a4256}
+#fBody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+#fBody tr:nth-child(even) td.st{background:#181c26}
+#fBody td.eat{background:rgba(251,146,60,.09)}
+#fBody td.burn{background:rgba(96,165,250,.07)}
 thead th{position:sticky;top:0;z-index:3;background:var(--s2);color:var(--mu);font-size:12px;font-weight:650;padding:10px 6px;text-transform:uppercase;letter-spacing:.3px}
 thead tr.grp th{font-size:11px;padding:7px 6px 4px;color:var(--mu2);border-bottom:0}
 thead tr.grp th.g{border-bottom:2px solid}
@@ -149,7 +154,7 @@ td input:focus{background:var(--s3);box-shadow:inset 0 0 0 1px var(--ac)}
 td input::placeholder{color:var(--mu2)}
 td input.hasdet{text-decoration:underline dotted var(--mu2);text-underline-offset:4px}
 td.calc{font-weight:700;padding:0 12px;min-width:92px}
-td.eat{color:var(--tx);background:rgba(255,255,255,.025)}
+td.eat{color:var(--or);background:rgba(251,146,60,.08)}
 td.burn{color:var(--bl);background:rgba(255,255,255,.025)}
 td.diff{min-width:96px}
 td.bmr input{color:var(--mu)}
@@ -159,9 +164,11 @@ td.cm input{text-align:left;min-width:220px;padding-left:12px}
 .go{flex:none;height:26px;min-width:26px;padding:0 6px;border-radius:7px;background:var(--s3);color:var(--mu);font-size:10.5px;font-weight:800;letter-spacing:.3px;display:grid;place-items:center}
 .go:hover{color:var(--tx);outline:1px solid var(--mu2)}
 .go svg{width:14px;height:14px}
-tfoot td{position:sticky;bottom:0;background:var(--s2);font-weight:700;padding:12px 8px;border-top:1px solid var(--bd);z-index:2}
+tfoot td{position:sticky;bottom:0;background:var(--s2);font-weight:700;padding:12px 4px;border-top:1px solid var(--bd);z-index:2}
 tfoot td.st{z-index:3;background:var(--s2)}
-tfoot td small{display:block;color:var(--mu);font-weight:500;font-size:11px}
+tfoot td small{display:block;color:var(--mu);font-weight:500;font-size:11px;margin-top:2px}
+tfoot td b{font-size:14px;font-weight:800}
+tfoot td.st b{font-size:inherit}
 
 /* muscu */
 .gwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
@@ -242,11 +249,12 @@ td.pw input{color:var(--ye);font-weight:650;min-width:72px}
 body.wide main,body.wide .subbar,body.wide .hwrap{max-width:none}
 .cday .dots{position:absolute;top:8px;right:8px;display:flex;gap:3px}
 .cday .dots i{width:7px;height:7px;border-radius:50%}
-.cday .w{font-size:11.5px;color:var(--ye);font-weight:600}
+.cday .w{font-size:14px;color:var(--ye);font-weight:800;letter-spacing:-.2px}
+#fCal .cday>.k{font-size:12.5px;font-weight:700;line-height:1.35}
 .cday .k{margin-top:0}
 #fCal .cday{min-height:64px;justify-content:flex-start;gap:1px}
 .cday .top{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;margin-bottom:2px}
-.cday .top .k{font-size:12.5px}
+.cday .top .w u{font-size:10px}
 .cday u{text-decoration:none;font-weight:500;opacity:.8}
 .cday .l{font-size:11.5px;font-weight:650;line-height:1.35}
 #fCal{grid-template-columns:repeat(7,1fr)}
@@ -319,6 +327,7 @@ thead th small{font-size:9.5px;color:var(--mu2);text-transform:none;letter-spaci
 .exchip:hover{background:var(--s3)}
 .exchip.in{border-color:var(--ac);color:var(--ac)}
 .exchip.dragging{transform:scale(1.08);box-shadow:0 10px 30px rgba(0,0,0,.5);background:var(--s3);z-index:5;border-color:var(--ye)}
+.exlist.edit .exchip{border-style:dashed}
 .exchip .del{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--rd);color:#fff;font-size:11px;display:grid;place-items:center}
 body.noselect{-webkit-user-select:none;user-select:none}
 .exc{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
@@ -356,7 +365,8 @@ body.noselect{-webkit-user-select:none;user-select:none}
   #fCal .cday{min-height:58px;padding:4px 3px}
   .cday .top{flex-direction:column;align-items:flex-start;gap:0}
   .cday u{display:none}
-  .cday .l,.cday .w,.cday .top .k{font-size:9.5px}
+  .cday .l,#fCal .cday>.k{font-size:9.5px}
+  .cday .w{font-size:11px}
   main{padding:14px 12px}
   h1{font-size:22px}
   .stat .v{font-size:22px}
@@ -929,11 +939,11 @@ function renderFoodCal(){
   for(let d=1;d<=n;d++){
     const ds=`${y}-${pad(m+1)}-${pad(d)}`,c=calc(ds),g=S.gym[ds],dd=S.days[ds]||{},w=S.weights[ds];
     const sk=sportK(dd,ds),L=(v,c,txt)=>v?`<span class="l" style="color:var(--${c})">${txt}</span>`:'';
-    h+=`<div role="button" tabindex="0" class="cday ${ds===t?'today':''} ${ds>t?'future':''}" data-day="${ds}"><span class="top"><span class="n">${d}</span>${c.hasFood?`<span class="k ${c.diff>0?'pos':'neg'}">${sgn(c.diff)}<u> cal</u></span>`:''}</span>`+
-      (has(w)?`<span class="w">${kg(num(w))} kg</span>`:'')+
+    h+=`<div role="button" tabindex="0" class="cday ${ds===t?'today':''} ${ds>t?'future':''}" data-day="${ds}"><span class="top"><span class="n">${d}</span>${has(w)?`<span class="w">${kg(num(w))}<u> kg</u></span>`:''}</span>`+
+      (c.hasFood?`<span class="k ${c.diff>0?'pos':'neg'}">${sgn(c.diff)}<u> cal</u></span>`:'')+
       L(num(dd.pas_n),'cy',fmt(num(dd.pas_n))+'<u> pas</u>')+
-      L(sk.velo,'pu','−'+fmt(sk.velo)+'<u> cal</u>'+(num(dd.velo_min)?' / '+fmt(num(dd.velo_min))+'<u> min</u>':''))+
       L(sk.muscu,'or','−'+fmt(sk.muscu)+'<u> cal</u>')+
+      L(sk.velo,'pu','−'+fmt(sk.velo)+'<u> cal</u>'+(num(dd.velo_min)?' / '+fmt(num(dd.velo_min))+'<u> min</u>':''))+
       L(sk.course,'pk','−'+fmt(sk.course)+'<u> cal</u>'+(num(dd.course_min)?' / '+fmt(num(dd.course_min))+'<u> min</u>':''))+`</div>`;
   }
   $('#fCal').innerHTML=h;
@@ -958,12 +968,32 @@ function updRow(tr){
 }
 function updFoot(){
   renderBilan($('#foodBilan'),view.y,view.m);
-  const {y,m}=view,n=daysIn(y,m);let e=0,b=0,df=0,cnt=0,sp=0;
-  for(let d=1;d<=n;d++){const c=calc(`${y}-${pad(m+1)}-${pad(d)}`);sp+=c.sport;if(c.hasFood){cnt++;e+=c.eaten;b+=c.burned;df+=c.diff;}}
-  const a=v=>cnt?`<small>moy. ${fmt(v/cnt)}</small>`:'';
-  $('#fFoot').innerHTML=`<td class="st">Total<small>${cnt} j remplis</small></td><td></td><td colspan="5" style="color:var(--mu);font-weight:500;font-size:12px">Les totaux ne comptent que les jours où tu as saisi des repas</td>
-    <td>${fmt(e)}${a(e)}</td><td></td><td colspan="5" style="color:var(--bl)">${fmt(sp)}<small>sport du mois</small></td><td style="color:var(--bl)">${fmt(b)}${a(b)}</td>
-    <td class="${df>0?'pos':df<0?'neg':''}">${sgn(df)}<small>≈ ${df>0?'+':df<0?'−':''}${kg(Math.abs(df)/7700)} kg</small></td><td></td>`;
+  // moyennes (en gras) et totaux, sur les jours où des repas sont saisis
+  const {y,m}=view,n=daysIn(y,m),T={};let cnt=0;
+  const add=(k,v)=>{T[k]=(T[k]||0)+v;};
+  for(let d=1;d<=n;d++){
+    const ds=`${y}-${pad(m+1)}-${pad(d)}`,c=calc(ds);if(!c.hasFood)continue;cnt++;
+    const dd=S.days[ds]||{},sk=sportK(dd,ds);
+    FOOD.forEach(([k])=>add(k,num(dd[k])));
+    add('eat',c.eaten);add('bmr',c.bmr);add('muscu',sk.muscu);add('pas_n',num(dd.pas_n));add('pas',sk.pas);
+    add('velo_min',num(dd.velo_min));add('velo',sk.velo);add('course_min',num(dd.course_min));add('course',sk.course);
+    add('autre',sk.autre);add('burn',c.burned);add('diff',c.diff);
+  }
+  if(!cnt){$('#fFoot').innerHTML=`<td class="st">Moyenne<small>Total</small></td><td colspan="16" style="color:var(--mu);font-weight:500;font-size:12px;text-align:left">Saisis tes repas pour voir tes moyennes et tes totaux du mois.</td>`;return;}
+  const A=k=>T[k]/cnt,F=v=>fmt(v);
+  const cell=(avg,tot,st='')=>`<td style="${st}"><b>${avg}</b><small>${tot}</small></td>`;
+  const pair=(a1,u1,a2,u2)=>`${a1?F(a1)+' '+u1:'–'}${a2?' · '+F(a2):''}`;
+  $('#fFoot').innerHTML=`<td class="st">Moyenne<small>Total · ${cnt} j</small></td><td></td>`
+    +FOOD.map(([k])=>cell(F(A(k)),F(T[k]))).join('')
+    +cell(F(A('eat')),F(T.eat),'color:var(--or)')
+    +cell(F(A('bmr')),F(T.bmr),'color:var(--mu)')
+    +cell(F(A('muscu')),F(T.muscu))
+    +cell(pair(A('pas_n'),'pas',A('pas'),'kcal'),pair(T.pas_n,'pas',T.pas,'kcal'),'color:var(--cy)')
+    +cell(pair(A('velo_min'),'min',A('velo'),'kcal'),pair(T.velo_min,'min',T.velo,'kcal'),'color:var(--pu)')
+    +cell(pair(A('course_min'),'min',A('course'),'kcal'),pair(T.course_min,'min',T.course,'kcal'),'color:var(--pk)')
+    +cell(F(A('autre')),F(T.autre))
+    +cell(F(A('burn')),F(T.burn),'color:var(--bl)')
+    +`<td class="${T.diff>0?'pos':T.diff<0?'neg':''}"><b>${sgn(A('diff'))}</b><small>${sgn(T.diff)} · ≈ ${T.diff>0?'+':T.diff<0?'−':''}${kg(Math.abs(T.diff)/7700)} kg</small></td><td></td>`;
 }
 $('#fBody').addEventListener('input',e=>{
   const i=e.target,k=i.dataset.k;if(!k)return;
@@ -1027,9 +1057,9 @@ function renderExos(){
   $('#gExos').innerHTML=`
     <h3>Exercices <span class="right"><button class="btn ghost" id="exEdit" style="padding:6px 12px;font-size:13px">${exoEdit?'Terminé':'Modifier la liste'}</button></span></h3>
     <div class="extabs">${TYPES.map(([k,l])=>`<button data-tab2="${k}" class="${k===exoTab?'on':''}" style="${k===exoTab?`color:var(--${k})`:''}">${l}</button>`).join('')}</div>
-    <div class="exlist" data-type="${exoTab}">${list.map(e=>`<button class="exchip ${sess.includes(e.id)?'in':''}" data-id="${e.id}">${esc(e.name)}${exoEdit?'<span class="del" data-del="'+e.id+'">✕</span>':''}</button>`).join('')||'<p class="note">Aucun exercice ici pour l’instant. Clique sur « Modifier la liste » pour en ajouter.</p>'}</div>
+    <div class="exlist ${exoEdit?'edit':''}" data-type="${exoTab}">${list.map(e=>`<button class="exchip ${sess.includes(e.id)?'in':''}" data-id="${e.id}">${esc(e.name)}${exoEdit?'<span class="del" data-del="'+e.id+'">✕</span>':''}</button>`).join('')||'<p class="note">Aucun exercice ici pour l’instant. Clique sur « Modifier la liste » pour en ajouter.</p>'}</div>
     ${exoEdit?`<div class="form" style="margin-top:12px"><input class="field" id="exNew" placeholder="Nouvel exercice ${TYPES.find(x=>x[0]===exoTab)[1]}" style="flex:1"><button class="btn" id="exAdd">Ajouter</button></div>`:''}
-    <p class="note" style="margin-top:12px">Clic : ajouter à la séance du ${parse(gymSel).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · Appui long : déplacer</p>`;
+    <p class="note" style="margin-top:12px">${exoEdit?'Mode modification : touche un exercice pour le renommer · ✕ pour le retirer · Appui long : déplacer':`Clic : ajouter à la séance du ${parse(gymSel).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · Appui long : déplacer`}</p>`;
 }
 function addExoToSession(id){
   const ds=gymSel,g=S.gym[ds]||(S.gym[ds]={});
@@ -1048,7 +1078,10 @@ gx.addEventListener('click',e=>{
   const dl=e.target.closest('[data-del]');
   if(dl){const id=dl.dataset.del;if(confirm(`Retirer « ${exoName(id)} » de la liste ? (l’historique est conservé)`)){S.exos[exoTab]=S.exos[exoTab].filter(x=>x.id!==id);save('exos');renderExos();renderExoChart();}return;}
   if(e.target.closest('#exAdd')){const v=$('#exNew').value.trim();if(!v)return;S.exos[exoTab].push({id:'x'+Date.now().toString(36),name:v});save('exos');renderExos();setTimeout(()=>$('#exNew')&&$('#exNew').focus(),0);return;}
-  const c=e.target.closest('.exchip');if(c&&!exoEdit)addExoToSession(c.dataset.id);
+  const c=e.target.closest('.exchip');if(!c)return;
+  if(exoEdit){const ex=(S.exos[exoTab]||[]).find(x=>x.id===c.dataset.id);if(!ex)return;
+    const nv=prompt('Nouveau nom de l’exercice :',ex.name);if(nv&&nv.trim()&&nv.trim()!==ex.name){ex.name=nv.trim();save('exos');renderGym();toast('Exercice renommé ✓');}return;}
+  addExoToSession(c.dataset.id);
 });
 gx.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='exNew')$('#exAdd').click();});
 gx.addEventListener('contextmenu',e=>{if(e.target.closest('.exchip'))e.preventDefault();});
